@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Gotham Diner | Interactive Menu</title><style>
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    text-align: center;
+    padding: 60px 20px;
+    background: #0b0b0b;
+    border-bottom: 4px solid #ffcc00;
+}
+
+header h1 {
+    color: #ffcc00;
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #aaa;
+    font-style: italic;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px;
+}
+
+h2 {
+    color: #ffcc00;
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 10px;
+    margin-top: 40px;
+}
+
+.menu-item {
+    background: #1e1e1e;
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 4px solid #333;
+    border-radius: 8px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.menu-item.selected {
+    border-left-color: #ffcc00;
+    box-shadow: 0 0 20px #ffcc00;
+    transform: scale(1.02);
+}
+
+.item-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.choose-btn {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #ffcc00;
+    border: none;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.choose-btn:hover {
+    transform: scale(1.05);
+}
+
+.reaction {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    background: #ffcc00;
+    color: #000;
+    padding: 5px 8px;
+    font-size: 12px;
+    border-radius: 5px;
+    animation: pop 0.8s ease forwards;
+}
+
+@keyframes pop {
+    0% { opacity: 0; transform: translateY(10px); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+#finalScene {
+    display: none;
+    text-align: center;
+    padding: 80px 20px;
+    background: #000;
+    color: #ffcc00;
+}
+
+#finalScene h1 {
+    font-size: 3rem;
+}
+</style></head><body><header>
+    <h1>Gotham Cuisine</h1>
+    <p>Choose your destiny… carefully.</p>
+</header><div class="container"><h2>Appetizers</h2><div class="menu-item">
+    <div class="item-name">Batarang Onion Rings</div>
+    <button class="choose-btn" onclick="selectItem(this,'Crispy chaos selected 😏')">Choose This</button>
+</div><div class="menu-item">
+    <div class="item-name">Arkham Jalapeño Poppers</div>
+    <button class="choose-btn" onclick="selectItem(this,'Spicy little trouble 😈')">Choose This</button>
+</div><h2>Entrees</h2><div class="menu-item">
+    <div class="item-name">Dark Knight Ribeye</div>
+    <button class="choose-btn" onclick="selectItem(this,'Billionaire energy unlocked 💸')">Choose This</button>
+</div><div class="menu-item">
+    <div class="item-name">Wayne Manor Salmon</div>
+    <button class="choose-btn" onclick="selectItem(this,'Elegant choice… very Gotham chic 😉')">Choose This</button>
+</div><h2>Desserts</h2><div class="menu-item">
+    <div class="item-name">Riddler Cheesecake</div>
+    <button class="choose-btn" onclick="selectItem(this,'Sweet mystery activated 🧩')">Choose This</button>
+</div></div><div id="finalScene">
+    <h1>MISSION COMPLETE</h1>
+    <p>Your Gotham dinner is locked in.</p>
+    <p>Now things get a little more… interesting 👀</p>
+    <h2>Batman & Catwoman energy: activated 🦇🐈‍⬛</h2>
+</div><script>
+let count = 0;
+
+function selectItem(btn, text){
+    const item = btn.parentElement;
+    item.classList.add("selected");
+
+    const reaction = document.createElement("div");
+    reaction.className = "reaction";
+    reaction.innerText = text;
+    item.appendChild(reaction);
+
+    setTimeout(() => reaction.remove(), 800);
+
+    batSound();
+
+    count++;
+
+    if(count >= 4){
+        setTimeout(() => {
+            document.querySelector(".container").style.display = "none";
+            document.getElementById("finalScene").style.display = "block";
+        }, 800);
+    }
+}
+
+function batSound(){
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "square";
+    osc.frequency.value = 220 + Math.random()*200;
+
+    gain.gain.value = 0.05;
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.15);
+}
+</script></body>
+</html>
